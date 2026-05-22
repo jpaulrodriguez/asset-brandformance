@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASSET Results — Brandformance | VML</title>
+<style>
+:root {
+  --bg: #040404;
+  --surface: #0C0C0C;
+  --card: #111111;
+  --card2: #161616;
+  --accent: #C5FA50;
+  --accent-dim: rgba(197,250,80,0.08);
+  --accent-border: rgba(197,250,80,0.2);
+  --red: #FF4444;
+  --red-dim: rgba(255,68,68,0.1);
+  --amber: #FFAA00;
+  --amber-dim: rgba(255,170,0,0.1);
+  --white: #FFFFFF;
+  --g1: #EEEEEE;
+  --g2: #AAAAAA;
+  --g3: #666666;
+  --g4: #2E2E2E;
+  --g5: #1A1A1A;
+  --border: #1F1F1F;
+  --borderL: #2A2A2A;
+  --radius: 6px;
+  --radiusL: 10px;
+  --font: -apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--white);min-height:100vh}
+
+/* ─── HEADER ─────────────────────────────────────────────────── */
+header{background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;
+  position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-vml{font-size:20px;font-weight:900;letter-spacing:-0.02em}
+.logo-div{width:1px;height:18px;background:var(--g4)}
+.logo-asset{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent)}
+.hd-right{display:flex;align-items:center;gap:12px}
+.client-chip{font-size:12px;color:var(--g2);padding:4px 12px;background:var(--card);
+  border:1px solid var(--border);border-radius:20px}
+.btn{padding:7px 18px;border:none;border-radius:var(--radius);font-family:var(--font);
+  font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-ghost{background:transparent;color:var(--g3);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--g4);color:var(--g1)}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────── */
+.page{max-width:1160px;margin:0 auto;padding:48px 40px 80px}
+.section{margin-bottom:56px}
+.sec-label{font-size:9px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--g3);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ─── HERO SCORE ─────────────────────────────────────────────── */
+.hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start;
+  padding:40px;background:var(--card);border:1px solid var(--border);border-radius:var(--radiusL);margin-bottom:56px}
+.hero-left{}
+.hero-eyebrow{font-size:9px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--g3);margin-bottom:12px}
+.hero-client{font-size:42px;font-weight:900;letter-spacing:-0.03em;line-height:1;margin-bottom:6px}
+.hero-meta{font-size:12px;color:var(--g3);margin-bottom:28px}
+.level-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;
+  border-radius:4px;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase}
+.level-I{background:var(--accent-dim);border:1px solid var(--accent-border);color:var(--accent)}
+.level-II{background:rgba(197,250,80,.05);border:1px solid rgba(197,250,80,.15);color:#A8D840}
+.level-III{background:var(--amber-dim);border:1px solid rgba(255,170,0,.2);color:var(--amber)}
+.level-IV{background:var(--red-dim);border:1px solid rgba(255,68,68,.2);color:var(--red)}
+.hero-right{text-align:right}
+.hero-score-num{font-size:80px;font-weight:900;letter-spacing:-0.05em;line-height:1;color:var(--accent)}
+.hero-score-max{font-size:24px;color:var(--g3);font-weight:400}
+.hero-pct{font-size:14px;color:var(--g3);margin-top:4px}
+.hero-traj{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:20px;background:var(--g5);color:var(--g2)}
+
+/* ─── THREE DIMENSIONS ─────────────────────────────────────────── */
+.dim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dim-card{padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radiusL)}
+.dim-title{font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--g3);margin-bottom:4px}
+.dim-sub{font-size:11px;color:var(--g4);margin-bottom:18px}
+.dim-score{font-size:36px;font-weight:900;letter-spacing:-0.03em;line-height:1;margin-bottom:6px}
+.dim-track{height:4px;background:var(--g5);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.dim-fill{height:100%;border-radius:2px;transition:width .8s ease}
+.dim-cls{font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px}
+
+/* ─── RADAR CHART ─────────────────────────────────────────────── */
+.radar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.radar-svg-wrap{display:flex;justify-content:center}
+.radar-legend{display:flex;flex-direction:column;gap:10px}
+.rl-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--radius)}
+.rl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.rl-name{font-size:11px;font-weight:600;color:var(--g2);flex:1}
+.rl-score{font-size:13px;font-weight:900;color:var(--accent)}
+.rl-pct{font-size:10px;color:var(--g3)}
+
+/* ─── SCORECARD TABLE ─────────────────────────────────────────── */
+.sc-table{width:100%;border-collapse:collapse}
+.sc-table th{font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--g3);padding:10px 16px;text-align:left;border-bottom:1px solid var(--border)}
+.sc-table td{padding:14px 16px;border-bottom:1px solid var(--border);font-size:13px}
+.sc-table tr:last-child td{border-bottom:none;font-weight:800;font-size:14px}
+.sc-table tr:hover td{background:var(--card)}
+.sc-table tr:last-child:hover td{background:transparent}
+.score-bar-cell{display:flex;align-items:center;gap:10px}
+.sbc-track{flex:1;height:4px;background:var(--g5);border-radius:2px;max-width:160px;overflow:hidden}
+.sbc-fill{height:100%;border-radius:2px;background:var(--accent)}
+.cls-pill{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+
+/* ─── 4 QUADRANT ─────────────────────────────────────────────── */
+.matrix-wrap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.matrix-svg-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.matrix-y-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--g3);align-self:center}
+.matrix-x-label{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--g3);text-align:center}
+.matrix-info{display:flex;flex-direction:column;gap:12px}
+.qi-card{padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.qi-card.active{border-color:var(--accent-border);background:var(--accent-dim)}
+.qi-label{font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+.qi-desc{font-size:11px;color:var(--g3);line-height:1.5}
+
+/* ─── PATHOLOGIES ─────────────────────────────────────────────── */
+.path-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.path-card{padding:20px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radiusL);transition:all .2s;opacity:.45}
+.path-card.active{border-color:rgba(255,68,68,.3);background:var(--red-dim);opacity:1}
+.path-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.path-name{font-size:13px;font-weight:800;color:var(--white)}
+.path-status{font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:3px}
+.active .path-status{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,68,68,.2)}
+.inactive .path-status{background:var(--g5);color:var(--g3);border:1px solid var(--border)}
+.path-signal{font-size:11px;color:var(--g2);line-height:1.6}
+.path-action{font-size:10px;color:var(--g3);margin-top:8px;line-height:1.5}
+.active .path-action{color:rgba(255,68,68,.7)}
+
+/* ─── KPI TABLE ─────────────────────────────────────────────── */
+.kpi-table{width:100%;border-collapse:collapse}
+.kpi-table th{font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--g3);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.kpi-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--g2)}
+.kpi-table tr:hover td{background:var(--card)}
+.kpi-type{font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px}
+.kpi-bridge{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
+.kpi-brand{background:rgba(100,180,255,.08);color:#64B4FF;border:1px solid rgba(100,180,255,.2)}
+.kpi-perf{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,170,0,.2)}
+
+/* ─── EXPERT NOTES ─────────────────────────────────────────────── */
+.note-list{display:flex;flex-direction:column;gap:10px}
+.note-item{padding:14px 16px;background:var(--card);border:1px solid rgba(255,170,0,.15);
+  border-radius:var(--radius)}
+.note-meta{font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:6px}
+.note-text{font-size:12px;color:var(--g2);line-height:1.6}
+
+/* ─── NEW QUESTIONS ─────────────────────────────────────────────── */
+.nq-item{padding:14px 16px;background:var(--card);border:1px dashed rgba(255,170,0,.2);
+  border-radius:var(--radius);margin-bottom:8px}
+.nq-meta{font-size:9px;font-weight:700;color:var(--amber);margin-bottom:4px}
+.nq-text{font-size:12px;color:var(--g2);line-height:1.6}
+
+/* ─── NO DATA ─────────────────────────────────────────────────── */
+.no-data{text-align:center;padding:80px 40px}
+.no-data h2{font-size:32px;font-weight:900;margin-bottom:12px}
+.no-data p{color:var(--g3);margin-bottom:28px}
+.btn-primary{background:var(--accent);color:#000;padding:12px 28px;font-size:14px}
+
+/* Print */
+@media print{header{position:static}.no-print{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-vml">VML</span>
+    <span class="logo-div"></span>
+    <span class="logo-asset">ASSET — Resultados Brandformance</span>
+  </div>
+  <div class="hd-right">
+    <span class="client-chip" id="clientChip">Cargando…</span>
+    <button class="btn btn-ghost no-print" onclick="window.print()">Imprimir</button>
+    <button class="btn btn-ghost no-print" onclick="window.open('brandformance-assessment.html')">← Volver al Assessment</button>
+  </div>
+</header>
+
+<div class="page" id="page">
+  <div class="no-data" id="noData" style="display:none">
+    <h2>Sin datos</h2>
+    <p>No se encontró un assessment completado en este navegador.</p>
+    <a href="brandformance-assessment.html"><button class="btn btn-primary">Ir al Assessment →</button></a>
+  </div>
+  <div id="content"></div>
+</div>
+
+<script>
+const KEY = 'asset_bf_v1';
+
+// ================================================================
+// SCORE ENGINE
+// ================================================================
+const BLOCK_IDS = ['b1','b2','b3','b4','b5','b6'];
+const BLOCK_META = {
+  b1:{name:'Estructura Organizacional e Integración',dim:'org'},
+  b2:{name:'Embudo Integrado',dim:'strat'},
+  b3:{name:'Medición, Atribución y KPIs de Puente',dim:'tech'},
+  b4:{name:'Brand Equity como Motor de Performance',dim:'strat'},
+  b5:{name:'Datos e Infraestructura Tecnológica',dim:'tech'},
+  b6:{name:'Cultura Organizacional y Presión Temporal',dim:'org'},
+};
+
+function blockScore(bid, ans){
+  const keys=['1','2','3','4','5'].map(n=>`q${bid.replace('b',''+'')}_${n}`);
+  let score=0,count=0;
+  keys.forEach(k=>{ if(ans[k]!=null){score+=ans[k];count++;} });
+  return {score,count};
+}
+
+function classify(pct){
+  if(pct>=85) return {label:'Madurez avanzada',color:'#C5FA50',cls:'level-I'};
+  if(pct>=65) return {label:'Madurez intermedia',color:'#A8D840',cls:'level-II'};
+  if(pct>=45) return {label:'En transición',color:'#FFAA00',cls:'level-III'};
+  if(pct>=25) return {label:'Patología activa',color:'#FF7744',cls:'level-IV'};
+  return {label:'Silos estructurales',color:'#FF4444',cls:'level-IV'};
+}
+
+function dimColor(pct){
+  if(pct>=65) return '#C5FA50';
+  if(pct>=45) return '#FFAA00';
+  return '#FF4444';
+}
+
+function quadrant(techPct, stratPct){
+  if(stratPct>=50 && techPct>=50) return 'I';
+  if(stratPct>=50 && techPct<50) return 'II';
+  if(stratPct<50 && techPct>=50) return 'III';
+  return 'IV';
+}
+
+function detectPathologies(ans, scores){
+  const g = (k) => ans[k]||0;
+  return [
+    {
+      n:'Silos Presupuestales',
+      active: g('q1_2')<=2 || scores.b1.score<=10,
+      signal:'Branding y performance tienen presupuestos separados y no comunicados. Las inversiones no se potencian mutuamente.',
+      action:'Prioridad: unificar la gobernanza del presupuesto de medios.'
+    },
+    {
+      n:'Métricas Incompatibles',
+      active: g('q3_4')<=2 || scores.b3.score<=10,
+      signal:'Cada equipo vive en su propio universo de KPIs. No existe lenguaje común para evaluar el valor total de la inversión.',
+      action:'Prioridad: diseñar arquitectura de KPIs unificada con KPIs de puente.'
+    },
+    {
+      n:'Erosión por Performance Puro',
+      active: scores.b1.score<=12 && scores.b4.score<=12,
+      signal:'La obsesión por el resultado inmediato ha erosionado el brand equity. Los mensajes son transaccionales, la identidad se diluye.',
+      action:'Prioridad: reactivar inversión en branding con métricas de justificación.'
+    },
+    {
+      n:'Espiral de Agotamiento de Audiencia',
+      active: g('q4_5')<=2,
+      signal:'Los resultados de performance se sostienen artificialmente sobre audiencias conocidas. No hay pipeline de nuevas audiencias.',
+      action:'Prioridad: diseñar capa de awareness que genere demanda nueva, no solo la capture.'
+    },
+    {
+      n:'Atribución Miope (Last-Click)',
+      active: g('q3_2')<=2,
+      signal:'El modelo de atribución de último clic subestima sistemáticamente la contribución del branding. Las decisiones de inversión están sesgadas.',
+      action:'Prioridad: implementar DDA, MMM o estudios de incrementalidad.'
+    },
+    {
+      n:'Brecha de Infraestructura de Datos',
+      active: scores.b5.score<=12,
+      signal:'El stack tecnológico no permite conectar los datos de branding con los de performance. Alta dependencia de third-party cookies.',
+      action:'Prioridad: construir estrategia de first/zero-party data y stack integrado de medición.'
+    },
+  ];
+}
+
+// ================================================================
+// SVG RADAR
+// ================================================================
+function buildRadar(values, max){
+  const cx=180, cy=180, r=130, n=6;
+  const labels=['Estructura\nOrganizacional','Embudo\nIntegrado','Medición &\nAtribución','Brand\nEquity','Datos &\nInfraestructura','Cultura\nOrganizacional'];
+  const angles=values.map((_,i)=> (Math.PI*2*i/n) - Math.PI/2);
+
+  // Grid hexagons at 20% 40% 60% 80% 100%
+  const gridLevels=[0.2,0.4,0.6,0.8,1.0];
+  let gridSvg='';
+  gridLevels.forEach(lvl=>{
+    const pts=angles.map(a=>`${cx+r*lvl*Math.cos(a)},${cy+r*lvl*Math.sin(a)}`).join(' ');
+    gridSvg+=`<polygon points="${pts}" fill="none" stroke="#1e1e1e" stroke-width="1"/>`;
+  });
+
+  // Axes
+  let axesSvg=angles.map(a=>`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="#222" stroke-width="1"/>`).join('');
+
+  // Data polygon
+  const dataPts=values.map((v,i)=>{
+    const ratio=v/max;
+    return `${cx+r*ratio*Math.cos(angles[i])},${cy+r*ratio*Math.sin(angles[i])}`;
+  }).join(' ');
+
+  // Labels
+  let labelsSvg='';
+  labels.forEach((lbl,i)=>{
+    const x=cx+(r+28)*Math.cos(angles[i]);
+    const y=cy+(r+28)*Math.sin(angles[i]);
+    const lines=lbl.split('\n');
+    const anchor=Math.cos(angles[i])>0.1?'start':Math.cos(angles[i])<-0.1?'end':'middle';
+    const baseY=y-(lines.length-1)*7;
+    lines.forEach((line,li)=>{
+      labelsSvg+=`<text x="${x}" y="${baseY+li*14}" text-anchor="${anchor}" fill="#666" font-size="10" font-family="-apple-system,Helvetica Neue,sans-serif" font-weight="700">${line}</text>`;
+    });
+    // Score dot
+    const dx=cx+r*(values[i]/max)*Math.cos(angles[i]);
+    const dy=cy+r*(values[i]/max)*Math.sin(angles[i]);
+    labelsSvg+=`<circle cx="${dx}" cy="${dy}" r="4" fill="#C5FA50"/>`;
+  });
+
+  return `<svg width="360" height="360" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+    ${gridSvg}${axesSvg}
+    <polygon points="${dataPts}" fill="rgba(197,250,80,0.12)" stroke="#C5FA50" stroke-width="2"/>
+    ${labelsSvg}
+  </svg>`;
+}
+
+// ================================================================
+// SVG MATRIX
+// ================================================================
+function buildMatrix(techPct, stratPct, quad){
+  const W=300, H=300, pad=30;
+  const iW=W-pad*2, iH=H-pad*2;
+  const px=pad+iW*techPct/100;
+  const py=pad+iH*(1-stratPct/100);
+  const colors={I:'#C5FA50',II:'#A8D840',III:'#FFAA00',IV:'#FF4444'};
+  const activeColor=colors[quad]||'#C5FA50';
+
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background quadrants -->
+    <rect x="${pad}" y="${pad}" width="${iW/2}" height="${iH/2}" fill="${quad==='II'?'rgba(197,250,80,0.05)':'rgba(255,255,255,0.01)'}" stroke="#1e1e1e" stroke-width="1"/>
+    <rect x="${pad+iW/2}" y="${pad}" width="${iW/2}" height="${iH/2}" fill="${quad==='I'?'rgba(197,250,80,0.07)':'rgba(255,255,255,0.01)'}" stroke="#1e1e1e" stroke-width="1"/>
+    <rect x="${pad}" y="${pad+iH/2}" width="${iW/2}" height="${iH/2}" fill="${quad==='IV'?'rgba(255,68,68,0.05)':'rgba(255,255,255,0.01)'}" stroke="#1e1e1e" stroke-width="1"/>
+    <rect x="${pad+iW/2}" y="${pad+iH/2}" width="${iW/2}" height="${iH/2}" fill="${quad==='III'?'rgba(255,170,0,0.05)':'rgba(255,255,255,0.01)'}" stroke="#1e1e1e" stroke-width="1"/>
+    <!-- Axes -->
+    <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${pad+iH}" stroke="#2a2a2a" stroke-width="1.5"/>
+    <line x1="${pad}" y1="${pad+iH}" x2="${pad+iW}" y2="${pad+iH}" stroke="#2a2a2a" stroke-width="1.5"/>
+    <line x1="${pad+iW/2}" y1="${pad}" x2="${pad+iW/2}" y2="${pad+iH}" stroke="#2a2a2a" stroke-width="1" stroke-dasharray="4,4"/>
+    <line x1="${pad}" y1="${pad+iH/2}" x2="${pad+iW}" y2="${pad+iH/2}" stroke="#2a2a2a" stroke-width="1" stroke-dasharray="4,4"/>
+    <!-- Quadrant labels -->
+    <text x="${pad+iW/4}" y="${pad+20}" text-anchor="middle" fill="#2a2a2a" font-size="9" font-weight="800" font-family="-apple-system,sans-serif">II · POTENCIAL</text>
+    <text x="${pad+iW*3/4}" y="${pad+20}" text-anchor="middle" fill="#2a2a2a" font-size="9" font-weight="800" font-family="-apple-system,sans-serif">I · AVANZADO</text>
+    <text x="${pad+iW/4}" y="${pad+iH-8}" text-anchor="middle" fill="#2a2a2a" font-size="9" font-weight="800" font-family="-apple-system,sans-serif">IV · SILOS</text>
+    <text x="${pad+iW*3/4}" y="${pad+iH-8}" text-anchor="middle" fill="#2a2a2a" font-size="9" font-weight="800" font-family="-apple-system,sans-serif">III · DATOS SIN ESTRATEGIA</text>
+    <!-- Position marker -->
+    <circle cx="${px}" cy="${py}" r="14" fill="${activeColor}" opacity="0.2"/>
+    <circle cx="${px}" cy="${py}" r="8" fill="${activeColor}"/>
+    <circle cx="${px}" cy="${py}" r="3" fill="#000"/>
+  </svg>`;
+}
+
+// ================================================================
+// MAIN RENDER
+// ================================================================
+function render(S){
+  const ans = S.answers || {};
+  const scores = {};
+  BLOCK_IDS.forEach(bid=>{
+    scores[bid] = blockScore(bid, ans);
+  });
+
+  const orgScore   = (scores.b1.score + scores.b6.score);
+  const techScore  = (scores.b3.score + scores.b5.score);
+  const stratScore = (scores.b2.score + scores.b4.score);
+  const totalScore = BLOCK_IDS.reduce((s,bid)=>s+scores[bid].score,0);
+  const totalPct   = Math.round(totalScore/150*100);
+  const orgPct     = Math.round(orgScore/50*100);
+  const techPct    = Math.round(techScore/50*100);
+  const stratPct   = Math.round(stratScore/50*100);
+
+  const totalCls   = classify(totalPct);
+  const quad       = quadrant(techPct, stratPct);
+  const pathologies = detectPathologies(ans, scores);
+  const activePathCount = pathologies.filter(p=>p.active).length;
+
+  const quadInfo = {
+    I:  {label:'I — Avanzado Integrado',    desc:'Alta madurez estratégica y técnica. Optimizar y escalar la integración brandformance.'},
+    II: {label:'II — Potencial sin Infraestructura', desc:'Fuerte visión estratégica pero sin la infraestructura técnica para soportarla. Invertir en medición y datos.'},
+    III:{label:'III — Datos sin Estrategia',desc:'Capacidad técnica disponible pero sin estrategia de integración. Desarrollar visión de embudo y brand equity.'},
+    IV: {label:'IV — Silos Totales',         desc:'Baja madurez estratégica y técnica. Requiere rediseño estructural. Punto de partida desde cero.'},
+  };
+
+  const radarValues = [
+    scores.b1.score, scores.b2.score, scores.b3.score,
+    scores.b4.score, scores.b5.score, scores.b6.score
+  ];
+
+  // Expert notes
+  const allNotes = Object.entries(S.notes||{}).filter(([,v])=>v&&v.trim());
+  const newQs = S.newQs||[];
+
+  const traj = totalPct>=65 ? '↑ Hacia integración' : totalPct>=45 ? '→ Estable / Inercial' : '↓ Requiere acción urgente';
+
+  document.getElementById('clientChip').textContent = S.client || 'Cliente no especificado';
+
+  document.getElementById('content').innerHTML = `
+    <!-- ── HERO ── -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Diagnóstico Brandformance · VML ASSET · ${S.date||''}</div>
+        <div class="hero-client">${S.client||'Cliente'}</div>
+        <div class="hero-meta">Estratega: ${S.assessor||'—'} &nbsp;·&nbsp; ${activePathCount} patología${activePathCount!==1?'s':''} activa${activePathCount!==1?'s':''} detectada${activePathCount!==1?'s':''}</div>
+        <span class="level-badge ${totalCls.cls}">${totalCls.label}</span>
+        <div><span class="hero-traj">${traj}</span></div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-score-num">${totalScore}<span class="hero-score-max"> /150</span></div>
+        <div class="hero-pct">${totalPct}% de madurez global</div>
+      </div>
+    </div>
+
+    <!-- ── DIMENSIONES COMPUESTAS ── -->
+    <div class="section">
+      <div class="sec-label">Diagnóstico Compuesto — Tres Dimensiones</div>
+      <div class="dim-grid">
+        ${renderDimCard('Dimensión Organizacional','Estructura + Cultura','Indicador Estructural',orgScore,orgPct)}
+        ${renderDimCard('Dimensión Técnica','Medición + Datos & Infraestructura','Indicador Habilitador',techScore,techPct)}
+        ${renderDimCard('Dimensión Estratégica','Embudo + Brand Equity','Indicador de Valor',stratScore,stratPct)}
+      </div>
+    </div>
+
+    <!-- ── SCORECARD ── -->
+    <div class="section">
+      <div class="sec-label">Scorecard por Dimensión</div>
+      <table class="sc-table">
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th>Puntuación</th>
+            <th>%</th>
+            <th>Clasificación</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${BLOCK_IDS.map(bid=>{
+            const sc=scores[bid];
+            const pct=Math.round(sc.score/25*100);
+            const cl=classify(pct);
+            return `<tr>
+              <td style="font-weight:600">${BLOCK_META[bid].name}</td>
+              <td><div class="score-bar-cell">
+                <span style="font-weight:800;font-size:15px;color:${cl.color}">${sc.score}</span>
+                <span style="color:#333;font-size:11px"> / 25</span>
+                <div class="sbc-track"><div class="sbc-fill" style="width:${pct}%;background:${cl.color}"></div></div>
+              </div></td>
+              <td style="font-weight:700;color:${cl.color}">${pct}%</td>
+              <td><span class="cls-pill" style="background:${cl.color}18;color:${cl.color};border:1px solid ${cl.color}33">${cl.label}</span></td>
+            </tr>`;
+          }).join('')}
+          <tr style="background:var(--card2)">
+            <td>TOTAL</td>
+            <td><div class="score-bar-cell">
+              <span style="font-size:20px;color:var(--accent)">${totalScore}</span>
+              <span style="color:#333;font-size:13px"> / 150</span>
+            </div></td>
+            <td style="color:var(--accent)">${totalPct}%</td>
+            <td><span class="cls-pill level-badge ${totalCls.cls}">${totalCls.label}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── RADAR + MATRIX ── -->
+    <div class="section">
+      <div class="sec-label">Visualización de Madurez</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radiusL);padding:28px">
+          <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--g3);margin-bottom:20px">Perfil Brandformance — Radar</div>
+          <div class="radar-svg-wrap">${buildRadar(radarValues, 25)}</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radiusL);padding:28px">
+            <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--g3);margin-bottom:16px">Nivel de Madurez Global</div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div>${buildMatrix(techPct, stratPct, quad)}</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+                ${Object.entries(quadInfo).map(([k,v])=>`
+                  <div class="qi-card ${k===quad?'active':''}">
+                    <div class="qi-label" style="color:${k===quad?'var(--accent)':'var(--g3)'}">${v.label}</div>
+                    <div class="qi-desc">${v.desc}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── LEYENDA RADAR ── -->
+    <div class="section">
+      <div class="sec-label">Detalle por Bloque</div>
+      <div class="radar-legend" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${BLOCK_IDS.map(bid=>{
+          const sc=scores[bid];
+          const pct=Math.round(sc.score/25*100);
+          const cl=classify(pct);
+          return `<div class="rl-item">
+            <div class="rl-dot" style="background:${cl.color}"></div>
+            <div class="rl-name">${BLOCK_META[bid].name}</div>
+            <div><span class="rl-score" style="color:${cl.color}">${sc.score}</span><span class="rl-pct"> /25 · ${pct}%</span></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- ── PATHOLOGIES ── -->
+    <div class="section">
+      <div class="sec-label">Análisis de Patologías Brandformance (${activePathCount} activa${activePathCount!==1?'s':''})</div>
+      <div class="path-grid">
+        ${pathologies.map((p,i)=>`
+          <div class="path-card ${p.active?'active':'inactive'}">
+            <div class="path-header">
+              <div class="path-name">Patología ${i+1} — ${p.n}</div>
+              <span class="path-status">${p.active?'Presente':'No detectada'}</span>
+            </div>
+            <p class="path-signal">${p.signal}</p>
+            ${p.active?`<p class="path-action">→ ${p.action}</p>`:''}
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- ── KPI ARCHITECTURE ── -->
+    <div class="section">
+      <div class="sec-label">Arquitectura de KPIs Recomendada</div>
+      <table class="kpi-table">
+        <thead>
+          <tr>
+            <th>KPI</th>
+            <th>Tipo</th>
+            <th>Frecuencia</th>
+            <th>Relevancia en este diagnóstico</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${[
+            ['Branded Search Volume','bridge','Mensual','Crítico — KPI de puente principal'],
+            ['Brand Lift (awareness + consideración)','brand','Por campaña','Validar impacto del branding'],
+            ['CVR audiencias branding vs. frías','perf','Por campaña','Medir ventaja de marca en conversión'],
+            ['ROAS en audiencias expuestas a branding','perf','Mensual','Demostrar ROI del brand equity'],
+            ['LTV por segmento alta vs. baja afinidad','brand','Trimestral','Cuantificar valor de largo plazo'],
+            ['Share of Voice vs. Share of Market','brand','Mensual','Signal de crecimiento futuro'],
+          ].map(([name,type,freq,rel])=>`
+            <tr>
+              <td style="font-weight:600;color:var(--g1)">${name}</td>
+              <td><span class="kpi-type kpi-${type}">${type==='bridge'?'Puente':type==='brand'?'Branding':'Performance'}</span></td>
+              <td>${freq}</td>
+              <td>${rel}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── EXPERT NOTES ── -->
+    ${allNotes.length ? `
+    <div class="section">
+      <div class="sec-label">Notas del Experto (${allNotes.length})</div>
+      <div class="note-list">
+        ${allNotes.map(([qid,note])=>`
+          <div class="note-item">
+            <div class="note-meta">Pregunta ${qid.replace('q','').replace('_','.')} · Pendiente de revisión</div>
+            <div class="note-text">${note}</div>
+          </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <!-- ── NEW QUESTIONS ── -->
+    ${newQs.length ? `
+    <div class="section">
+      <div class="sec-label">Preguntas Propuestas por Expertos — Pendientes de Integración (${newQs.length})</div>
+      ${newQs.map(q=>`
+        <div class="nq-item">
+          <div class="nq-meta">Bloque ${q.blockId} · Propuesta por ${q.addedBy||'Experto'} · ${new Date(q.ts).toLocaleDateString('es')}</div>
+          <div class="nq-text">${q.t}</div>
+        </div>`).join('')}
+    </div>` : ''}
+
+    <div style="padding:28px;background:var(--card);border:1px solid var(--border);border-radius:var(--radiusL);font-size:11px;color:var(--g3);line-height:1.7;text-align:center">
+      Documento confidencial — uso interno VML. Basado en la metodología Brandformance® y los frameworks de Brand Equity (Aaker / Keller), Marketing Mix Modeling y Data-Driven Attribution.
+    </div>
+  `;
+}
+
+function renderDimCard(title, sub, indicator, score, pct){
+  const cl = classify(pct);
+  return `<div class="dim-card">
+    <div class="dim-title">${title}</div>
+    <div class="dim-sub">${sub} · ${indicator}</div>
+    <div class="dim-score" style="color:${cl.color}">${score} <span style="font-size:16px;color:var(--g3)">/ 50</span></div>
+    <div class="dim-track"><div class="dim-fill" style="width:${pct}%;background:${cl.color}"></div></div>
+    <span class="dim-cls cls-pill" style="background:${cl.color}18;color:${cl.color};border:1px solid ${cl.color}33">${cl.label} · ${pct}%</span>
+  </div>`;
+}
+
+// ================================================================
+// INIT
+// ================================================================
+try {
+  const raw = localStorage.getItem(KEY);
+  if (!raw) throw new Error('no data');
+  const S = JSON.parse(raw);
+  if (!S.started) throw new Error('not started');
+  render(S);
+} catch(e) {
+  document.getElementById('noData').style.display = 'block';
+}
+</script>
+</body>
+</html>
