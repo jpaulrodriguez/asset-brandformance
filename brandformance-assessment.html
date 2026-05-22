@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASSET Assessment — Brandformance | VML</title>
+<style>
+:root {
+  --bg: #040404;
+  --surface: #0C0C0C;
+  --card: #111111;
+  --card2: #161616;
+  --accent: #C5FA50;
+  --accent-dim: rgba(197,250,80,0.1);
+  --accent-border: rgba(197,250,80,0.25);
+  --amber: #FFAA00;
+  --amber-dim: rgba(255,170,0,0.1);
+  --amber-border: rgba(255,170,0,0.25);
+  --white: #FFFFFF;
+  --g1: #EEEEEE;
+  --g2: #AAAAAA;
+  --g3: #666666;
+  --g4: #333333;
+  --g5: #1E1E1E;
+  --border: #1F1F1F;
+  --borderL: #2A2A2A;
+  --radius: 6px;
+  --radiusL: 10px;
+  --font: -apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--white);min-height:100vh;
+  display:grid;grid-template-rows:60px 1fr;grid-template-columns:260px 1fr;
+  grid-template-areas:"hd hd""sb mn"}
+
+/* ─── HEADER ─────────────────────────────────────────────────── */
+header{grid-area:hd;background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-vml{font-size:20px;font-weight:900;letter-spacing:-0.02em}
+.logo-div{width:1px;height:18px;background:var(--g4)}
+.logo-asset{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent)}
+.hd-actions{display:flex;align-items:center;gap:10px}
+.toggle-expert{display:flex;align-items:center;gap:7px;padding:5px 14px;border:1px solid var(--border);
+  border-radius:20px;font-size:11px;font-weight:600;color:var(--g3);cursor:pointer;
+  transition:all .2s;letter-spacing:0.04em;background:transparent}
+.toggle-expert:hover{border-color:var(--g4);color:var(--g2)}
+.toggle-expert.on{border-color:var(--amber-border);color:var(--amber);background:var(--amber-dim)}
+.toggle-expert .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.btn{padding:7px 18px;border:none;border-radius:var(--radius);font-family:var(--font);
+  font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:0.03em}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{background:#b0e840}
+.btn-ghost{background:transparent;color:var(--g3);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--g4);color:var(--g1)}
+.btn-lg{padding:13px 32px;font-size:14px}
+.prog-bar-top{position:fixed;bottom:0;left:0;height:2px;background:var(--accent);
+  transition:width .5s ease;z-index:300;pointer-events:none}
+
+/* ─── SIDEBAR ─────────────────────────────────────────────────── */
+aside{grid-area:sb;background:var(--surface);border-right:1px solid var(--border);
+  padding:28px 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.sb-section{padding:0 18px 20px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.sb-label{font-size:9px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--g4);margin-bottom:14px}
+.prog-ring-wrap{display:flex;align-items:center;gap:14px}
+.prog-svg{transform:rotate(-90deg);flex-shrink:0}
+.prog-num{font-size:26px;font-weight:900;letter-spacing:-0.03em;color:var(--accent);line-height:1}
+.prog-sub{font-size:10px;color:var(--g3);margin-top:2px}
+.nav-list{list-style:none}
+.nav-item{display:flex;align-items:flex-start;gap:10px;padding:9px 18px;
+  cursor:pointer;transition:background .15s;position:relative}
+.nav-item:hover{background:var(--card)}
+.nav-item.active{background:var(--card)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent)}
+.nav-dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;
+  color:var(--g4);flex-shrink:0;margin-top:2px;transition:all .2s}
+.nav-item.done .nav-dot{background:var(--accent);border-color:var(--accent);color:#000}
+.nav-item.active .nav-dot{border-color:var(--accent);color:var(--accent)}
+.nav-name{font-size:11px;font-weight:600;color:var(--g3);line-height:1.35;transition:color .15s}
+.nav-item:hover .nav-name,.nav-item.active .nav-name{color:var(--white)}
+.nav-meta{font-size:9px;color:var(--g4);margin-top:2px}
+.nav-item.active .nav-meta{color:var(--accent)}
+
+/* ─── MAIN ─────────────────────────────────────────────────── */
+main{grid-area:mn;padding:44px 52px;max-width:860px}
+
+/* ─── INTRO ─────────────────────────────────────────────────── */
+.intro{display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
+.intro-title{font-size:56px;font-weight:900;letter-spacing:-0.03em;line-height:.95}
+.intro-title em{color:var(--accent);font-style:normal}
+.intro-desc{font-size:15px;color:var(--g2);line-height:1.75;max-width:580px}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.meta-card{padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radiusL)}
+.meta-lbl{font-size:9px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--g4);margin-bottom:5px}
+.meta-val{font-size:13px;font-weight:700;color:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fl{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--g3)}
+.fi{padding:11px 15px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  color:var(--white);font-family:var(--font);font-size:13px;outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--accent)}
+.fi::placeholder{color:var(--g4)}
+
+/* ─── BLOCK HEADER ─────────────────────────────────────────────────── */
+.bk-hd{margin-bottom:32px}
+.bk-tag{display:inline-flex;align-items:center;padding:3px 10px;background:var(--accent-dim);
+  border:1px solid var(--accent-border);border-radius:20px;font-size:9px;font-weight:800;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.bk-title{font-size:34px;font-weight:900;letter-spacing:-0.02em;line-height:1.05;margin-bottom:10px}
+.bk-sub{font-size:14px;color:var(--g3);font-style:italic;margin-bottom:14px}
+.ref-box{padding:14px 18px;background:var(--card);border-left:2px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;cursor:pointer;user-select:none}
+.ref-hd{display:flex;align-items:center;justify-content:space-between;
+  font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--g4)}
+.ref-body{font-size:12px;color:var(--g3);line-height:1.65;margin-top:10px;display:none}
+.ref-box.open .ref-body{display:block}
+.ref-arrow{transition:transform .2s}
+.ref-box.open .ref-arrow{transform:rotate(180deg)}
+
+/* ─── CONTEXT BANNER ─────────────────────────────────────────────────── */
+.ctx-banner{padding:16px 20px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radiusL);margin-bottom:28px;font-size:12px;color:var(--g3);line-height:1.7}
+.ctx-banner strong{color:var(--white)}
+
+/* ─── SUBTOTAL BAR ─────────────────────────────────────────────────── */
+.sub-bar{display:flex;align-items:center;gap:16px;padding:14px 18px;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--radiusL);margin-bottom:28px}
+.sub-lbl{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--g3);white-space:nowrap}
+.sub-track{flex:1;height:3px;background:var(--g5);border-radius:2px;overflow:hidden}
+.sub-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
+.sub-score{font-size:18px;font-weight:900;color:var(--accent);white-space:nowrap}
+
+/* ─── QUESTION CARDS ─────────────────────────────────────────────────── */
+.qlist{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radiusL);
+  padding:22px;transition:border-color .2s}
+.qcard:hover{border-color:var(--borderL)}
+.qcard.done{border-color:rgba(197,250,80,.2)}
+.qmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.qnum{font-size:10px;font-weight:800;letter-spacing:0.08em;color:var(--accent);
+  padding:2px 8px;background:var(--accent-dim);border-radius:3px}
+.qbadge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:0.05em;text-transform:uppercase}
+.badge-r{background:rgba(255,255,255,.04);color:var(--g3);border:1px solid var(--border)}
+.badge-q{background:rgba(255,170,0,.08);color:var(--amber);border:1px solid var(--amber-border)}
+.qtext{font-size:14px;font-weight:500;line-height:1.65;color:var(--white);margin-bottom:18px}
+
+/* Rating */
+.rating-wrap{margin-bottom:10px}
+.rating-btns{display:flex;gap:8px}
+.rbtn{width:46px;height:46px;border:1px solid var(--border);border-radius:var(--radius);
+  background:transparent;color:var(--g3);font-family:var(--font);font-size:15px;
+  font-weight:800;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.rbtn:hover{border-color:var(--accent);color:var(--accent)}
+.rbtn.sel{background:var(--accent);border-color:var(--accent);color:#000}
+.rating-lbls{display:flex;margin-top:7px}
+.rl-low{font-size:9px;color:var(--g4);flex:1}
+.rl-high{font-size:9px;color:var(--g4);text-align:right;flex:1}
+.hints{margin-top:10px;padding:10px 13px;background:rgba(255,255,255,.025);border-radius:var(--radius)}
+.hints p{font-size:11px;color:var(--g4);line-height:1.5}
+.hints p+p{margin-top:3px}
+
+/* Textarea */
+.qa{width:100%;min-height:90px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--white);font-family:var(--font);font-size:13px;
+  line-height:1.65;padding:11px 15px;resize:vertical;outline:none;transition:border-color .2s}
+.qa:focus{border-color:var(--accent)}
+.qa::placeholder{color:var(--g4)}
+
+/* Expert layer */
+.expert-bar{display:none;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+body.xp .expert-bar{display:flex}
+.xp-lbl{font-size:9px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--amber);padding:2px 6px;background:var(--amber-dim);border-radius:2px}
+.xbtn{padding:4px 11px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;
+  color:var(--g3);font-family:var(--font);font-size:10px;font-weight:700;cursor:pointer;transition:all .15s}
+.xbtn:hover{border-color:var(--amber-border);color:var(--amber)}
+.xnote{width:100%;min-height:64px;background:rgba(255,170,0,.04);border:1px solid var(--amber-border);
+  border-radius:var(--radius);color:var(--white);font-family:var(--font);font-size:12px;
+  line-height:1.5;padding:9px 13px;resize:none;outline:none;margin-top:8px;display:none}
+.xnote.vis{display:block}
+.xnote::placeholder{color:rgba(255,170,0,.3)}
+
+/* Add question */
+.add-q-btn{display:none;align-items:center;gap:8px;width:100%;padding:13px 18px;
+  background:rgba(255,170,0,.02);border:1px dashed rgba(255,170,0,.18);border-radius:var(--radiusL);
+  color:rgba(255,170,0,.5);font-family:var(--font);font-size:11px;font-weight:700;
+  cursor:pointer;transition:all .2s;text-align:left;margin-bottom:36px}
+body.xp .add-q-btn{display:flex}
+.add-q-btn:hover{border-color:rgba(255,170,0,.45);color:var(--amber);background:rgba(255,170,0,.06)}
+
+/* Nav buttons */
+.nav-btns{display:flex;align-items:center;justify-content:space-between;
+  padding-top:28px;border-top:1px solid var(--border)}
+
+/* Completion */
+.done-screen{text-align:center;padding:72px 36px}
+.done-icon{width:72px;height:72px;background:var(--accent);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 28px}
+.done-score{font-size:52px;font-weight:900;letter-spacing:-0.04em}
+.done-sub{font-size:17px;color:var(--g3);margin:8px 0 36px}
+.done-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* Toast */
+.toast{position:fixed;bottom:22px;right:22px;padding:10px 18px;background:var(--card2);
+  border:1px solid var(--accent-border);border-radius:var(--radiusL);font-size:12px;
+  color:var(--white);z-index:1000;transform:translateY(16px);opacity:0;transition:all .3s;
+  max-width:320px}
+.toast.vis{transform:translateY(0);opacity:1}
+
+/* Expert badge on saved notes */
+.has-note-badge{font-size:9px;color:var(--amber);padding:1px 5px;background:var(--amber-dim);
+  border-radius:2px;margin-left:auto}
+
+@media(max-width:700px){
+  body{grid-template-columns:1fr;grid-template-areas:"hd""mn"}
+  aside{display:none}
+  main{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="prog-bar-top" id="topBar"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-vml">VML</span>
+    <span class="logo-div"></span>
+    <span class="logo-asset">ASSET Assessment</span>
+  </div>
+  <div class="hd-actions">
+    <div class="toggle-expert" id="xpToggle" onclick="toggleExpert()">
+      <span class="dot"></span><span id="xpLabel">Modo Experto</span>
+    </div>
+    <button class="btn btn-ghost" onclick="saveProgress()">Guardar</button>
+    <button class="btn btn-primary" id="hdrNext" onclick="nextBlock()">Siguiente →</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="sb-section">
+    <div class="sb-label">Progreso</div>
+    <div class="prog-ring-wrap">
+      <svg class="prog-svg" width="52" height="52" viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="20" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+        <circle cx="26" cy="26" r="20" fill="none" stroke="#C5FA50" stroke-width="3"
+          stroke-dasharray="125.66" stroke-dashoffset="125.66"
+          id="progCircle" stroke-linecap="round"/>
+      </svg>
+      <div><div class="prog-num" id="progPct">0%</div><div class="prog-sub">completado</div></div>
+    </div>
+  </div>
+  <div class="sb-label" style="padding:0 18px;margin-bottom:6px">Bloques</div>
+  <ul class="nav-list" id="navList"></ul>
+</aside>
+
+<!-- MAIN -->
+<main id="mainArea"></main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+// DATA
+// ================================================================
+const KEY = 'asset_bf_v1';
+
+const BLOCKS = [
+  { id:'intro', title:'Inicio', type:'intro' },
+  {
+    id:'b0', num:0, title:'Contexto del Cliente',
+    tag:'Bloque 0 — Sin puntuación',
+    sub:'Preguntas de calentamiento. Sirven para contextualizar el diagnóstico.',
+    type:'qual',
+    qs:[
+      {id:'q0_1',t:'¿Cuántas personas conforman el equipo de marketing? ¿Cómo está estructurado (áreas, equipos, agencias)?'},
+      {id:'q0_2',t:'¿Cuál es la distribución aproximada del presupuesto de marketing entre actividades de branding/construcción de marca y actividades de performance/conversión?'},
+      {id:'q0_3',t:'¿Cuáles son los principales canales de inversión en medios? ¿Tienen canales digitales y tradicionales activos simultáneamente?'},
+      {id:'q0_4',t:'¿Cuáles son los 2–3 desafíos de negocio más urgentes que enfrenta el área de marketing hoy? ¿Predominan los objetivos de corto o de largo plazo?'},
+      {id:'q0_5',t:'¿Quién lidera la estrategia de datos en la organización? ¿Tienen un stack de analítica propio o dependen de las plataformas de medios?'},
+    ]
+  },
+  {
+    id:'b1', num:1, title:'Estructura Organizacional e Integración',
+    tag:'Bloque 1 — Dimensión Organizacional',
+    sub:'"¿Branding y performance operan como un sistema o como dos mundos separados?"',
+    ref:'La separación organizacional entre branding y performance es la patología estructural número uno del Brandformance. Presupuestos separados, métricas incompatibles, liderazgos distintos y lenguajes diferentes generan ineficiencias profundas y destruyen valor de marca. La integración real requiere estructura, no solo intención.',
+    type:'rate',
+    qs:[
+      {id:'q1_1',t:'¿Los equipos de branding y performance (o sus agencias equivalentes) comparten objetivos comunes, métricas compartidas y sesiones de revisión conjuntas de forma regular?',
+        hl:'Cada equipo reporta por separado, nunca se ven en el mismo dashboard.',
+        hh:'OKRs compartidos, reuniones integradas semanales, P&L unificado de medios.'},
+      {id:'q1_2',t:'¿El presupuesto de marketing se asigna de forma integrada (considerando el efecto del branding sobre el performance) o de forma compartimentada (branding tiene su bolsa, performance tiene la suya)?',
+        ll:'Totalmente compartimentado',lh:'Completamente integrado'},
+      {id:'q1_3',t:'¿Existe un liderazgo único (CMO, VP de Marketing o equivalente) que tenga visibilidad y responsabilidad sobre la totalidad del embudo, desde awareness hasta conversión?'},
+      {id:'q1_4',t:'¿Las agencias o equipos de branding tienen visibilidad sobre los resultados de performance (ROAS, CVR, CPA)? ¿Y los equipos de performance sobre los indicadores de marca (brand awareness, NPS, SOV)?',
+        ll:'Ninguna visibilidad cruzada',lh:'Visibilidad total y bidireccional'},
+      {id:'q1_5',t:'¿Las campañas de branding y de performance se diseñan desde el inicio con coherencia narrativa y visual, o se producen de forma independiente y luego se "alinean"?'},
+    ]
+  },
+  {
+    id:'b2', num:2, title:'Embudo Integrado',
+    tag:'Bloque 2 — Dimensión Estratégica',
+    sub:'"¿El modelo de medios gestiona el flujo completo de awareness a conversión?"',
+    ref:'El embudo integrado no es solo cobertura de todas las etapas del funnel; es la gestión activa del flujo entre capas. Lo que importa no es si se invierte en awareness Y en conversión, sino si se mide y optimiza qué tan eficientemente la atención se convierte en conciencia, la conciencia en consideración y la consideración en conversión.',
+    type:'rate',
+    qs:[
+      {id:'q2_1',t:'¿La estrategia de medios cubre activamente las tres capas del embudo: Awareness (branding / impacto emocional), Consideración (engagement + intención) y Conversión (performance / acción)?',
+        ll:'Solo conversión',lh:'Cobertura activa y gestionada de las tres capas'},
+      {id:'q2_2',t:'¿Existe un proceso formal de optimización del flujo entre etapas del embudo? ¿Se mide cuántos usuarios impactados en awareness llegan a consideración, y cuántos en consideración llegan a conversión?'},
+      {id:'q2_3',t:'¿Las audiencias construidas en campañas de awareness son reutilizadas como inputs para las campañas de consideración y conversión (retargeting de audiencias calificadas, lookalike audiences enriquecidas)?'},
+      {id:'q2_4',t:'¿Los formatos y mensajes creativos están diferenciados por etapa del embudo, o se usa el mismo asset creativo para todos los objetivos?',
+        ll:'Mismo asset para todo',lh:'Creatividad especializada por etapa con coherencia narrativa'},
+      {id:'q2_5',t:'¿El modelo de inversión en medios tiene en cuenta el comportamiento no lineal del consumidor moderno (múltiples plataformas, momentos de contacto imprevisibles, comparación simultánea de opciones)?'},
+    ]
+  },
+  {
+    id:'b3', num:3, title:'Medición, Atribución y KPIs de Puente',
+    tag:'Bloque 3 — Dimensión Técnica',
+    sub:'"¿El sistema de medición captura la contribución real del branding al performance, y viceversa?"',
+    ref:'La medición integrada es la condición de posibilidad del Brandformance. Sin un sistema que capture tanto los KPIs de largo plazo del branding como los de corto plazo del performance —y especialmente los KPIs de puente que conectan ambos mundos— es imposible gestionar la integración de manera rigurosa. El branded search volume es el KPI de puente más importante.',
+    type:'rate',
+    qs:[
+      {id:'q3_1',t:'¿La empresa mide el branded search volume (volumen de búsquedas que contienen el nombre de la marca) de forma regular y lo conecta con la inversión en branding y con las tasas de conversión?',
+        ll:'No lo miden',lh:'Lo miden, correlacionan y optimizan activamente'},
+      {id:'q3_2',t:'¿Qué modelo de atribución utilizan actualmente? ¿Es capaz de capturar la contribución de las campañas de branding/awareness a las conversiones finales?',
+        ll:'Atribución de último clic solamente',lh:'DDA / MMM / Incrementality Testing implementados'},
+      {id:'q3_3',t:'¿Han realizado alguna vez Brand Lift Studies, estudios de incrementalidad o Marketing Mix Modeling para cuantificar el impacto de las inversiones en branding sobre los resultados de negocio?',
+        ll:'Nunca',lh:'De forma sistemática con aprendizajes integrados a la estrategia'},
+      {id:'q3_4',t:'¿Existe un dashboard o sistema de reporteo unificado que integre en una sola vista los KPIs de branding (brand awareness, SOV, NPS, branded search) y los KPIs de performance (ROAS, CVR, CPA, LTV)?'},
+      {id:'q3_5',t:'¿El equipo de marketing puede demostrar —con datos— que las inversiones en branding generan mejoras en los KPIs de performance (mayor CVR, menor CPA, mayor LTV) en el mediano plazo?',
+        ll:'No pueden demostrarlo',lh:'Tienen evidencia sólida y documentada'},
+    ]
+  },
+  {
+    id:'b4', num:4, title:'Brand Equity como Motor de Performance',
+    tag:'Bloque 4 — Dimensión Estratégica',
+    sub:'"¿La marca es un activo que hace más eficiente el performance, o es solo un gasto de comunicación?"',
+    ref:'La premisa central del Brandformance es que la marca fuerte hace más eficiente el performance: mayor brand equity se traduce en más branded search, mayor tráfico de calidad, tasas de conversión más altas y menor costo de adquisición. Sin brand equity como motor, el performance opera con fricción creciente, costos al alza y audiences agotadas.',
+    type:'rate',
+    qs:[
+      {id:'q4_1',t:'¿Los indicadores de brand awareness (espontánea y asistida) de la marca son positivos y crecientes? ¿Se posiciona bien frente a competidores en este indicador?'},
+      {id:'q4_2',t:'¿El volumen de búsquedas directas (tráfico directo al sitio) y de branded search ha crecido en los últimos 12 meses? ¿Lo interpretan como señal de salud de marca?',
+        ll:'Ha caído / no lo miden',lh:'Crecimiento consistente, bien interpretado y conectado a la estrategia'},
+      {id:'q4_3',t:'¿El Share of Voice (SOV) de la marca en su categoría es igual o superior a su Share of Market (SOM)? (Excess SOV = señal de crecimiento futuro)',
+        ll:'SOV muy por debajo de SOM',lh:'SOV superior a SOM, asociado a crecimiento'},
+      {id:'q4_4',t:'¿Las campañas de performance obtienen CVR y métricas de retorno (ROAS/LTV) que reflejan una audiencia con alto nivel de confianza y familiaridad con la marca?',
+        ll:'CVR bajo, alto CPA, audiencias agotadas',lh:'CVR alto, CPA eficiente, audiencias calificadas y en expansión'},
+      {id:'q4_5',t:'¿La empresa ha experimentado la "espiral de agotamiento de audiencia": resultados de performance sostenidos solo sobre audiencias que ya conocen la marca, sin crecimiento de nuevos consumidores?',
+        ll:'Claramente en espiral de agotamiento',lh:'Pipeline sano de nuevas audiencias en permanente construcción'},
+    ]
+  },
+  {
+    id:'b5', num:5, title:'Datos e Infraestructura Tecnológica',
+    tag:'Bloque 5 — Dimensión Técnica',
+    sub:'"¿El stack de datos y tecnología habilita o limita la integración brandformance?"',
+    ref:'El Brandformance requiere una infraestructura tecnológica que permita gestionar, medir e integrar datos de branding y performance. Sin ella, el concepto se queda en intención. La transición hacia un entorno sin cookies de terceros refuerza el valor estratégico de los first-party y zero-party data.',
+    type:'rate',
+    qs:[
+      {id:'q5_1',t:'¿La empresa tiene una estrategia activa de captura y activación de first-party data (datos propios de clientes: comportamiento en sitio, historial de compra, email, app)?'},
+      {id:'q5_2',t:'¿La empresa captura zero-party data (datos que el consumidor provee voluntariamente: preferencias, intenciones, feedback explícito)? ¿Tiene mecanismos de captura activos?',
+        ll:'No tiene mecanismos de zero-party data',lh:'Captura sistemática y activación estratégica de zero-party data'},
+      {id:'q5_3',t:'¿La empresa tiene preparación real para el entorno post-cookie de terceros? ¿Sus modelos de targeting y atribución dependen críticamente de third-party cookies?',
+        ll:'Alta dependencia sin plan de transición',lh:'Independiente de cookies de terceros, first-party data como core'},
+      {id:'q5_4',t:'¿La empresa dispone de herramientas de social listening y brand monitoring que capturen en tiempo real el sentiment, el share of voice y el brand recall en conversaciones online?'},
+      {id:'q5_5',t:'¿El stack tecnológico de medición y analítica es suficientemente integrado para conectar datos de branding y performance en una vista unificada, o cada equipo opera con sus propias herramientas desconectadas?',
+        ll:'Stacks completamente desconectados',lh:'Stack integrado con vista unificada de todo el embudo'},
+    ]
+  },
+  {
+    id:'b6', num:6, title:'Cultura Organizacional y Presión Temporal',
+    tag:'Bloque 6 — Dimensión Organizacional',
+    sub:'"¿La organización tiene la disciplina para proteger la visión de largo plazo del branding?"',
+    ref:'El Brandformance resuelve la tensión entre horizontes temporales conceptualmente, pero no elimina la presión organizacional. La disciplina de invertir en branding cuando los KPIs de performance son visibles de forma inmediata y los de branding son más lentos requiere una cultura específica y un liderazgo comprometido.',
+    type:'rate',
+    qs:[
+      {id:'q6_1',t:'¿La inversión en branding está protegida presupuestalmente incluso en períodos de presión financiera, o el presupuesto de branding es el primero en cortarse cuando hay que ajustar?',
+        ll:'Primero en cortarse',lh:'Inversión protegida estratégicamente con horizonte de largo plazo'},
+      {id:'q6_2',t:'¿El equipo directivo (CEO, CFO, board) valora y entiende el branding como inversión de largo plazo con retornos medibles, o lo percibe como un gasto difícil de justificar?',
+        ll:'Percibido como gasto injustificable',lh:'Comprendido y valorado como inversión estratégica con métricas claras'},
+      {id:'q6_3',t:'¿Los incentivos y métricas de evaluación del equipo de marketing están equilibrados entre objetivos de corto plazo (conversiones, leads, ROAS del trimestre) y objetivos de largo plazo (brand equity, branded search, NPS, LTV)?',
+        ll:'Solo KPIs de corto plazo',lh:'Balance explícito de KPIs de corto y largo plazo'},
+      {id:'q6_4',t:'¿Existe un proceso formal de aprendizaje y mejora continua que integre los insights de performance (qué mensajes convierten mejor) con la estrategia creativa y de posicionamiento de marca?'},
+      {id:'q6_5',t:'¿La empresa tiene experiencia o disposición real para ejecutar campañas donde la misma inversión cumpla simultáneamente objetivos de branding y de performance, sin sacrificar la coherencia de identidad de marca?'},
+    ]
+  },
+  { id:'done', title:'Completado', type:'done' }
+];
+
+// ================================================================
+// STATE
+// ================================================================
+let S = {};
+let cur = 0;
+let xp = false;
+
+function loadS(){
+  try{ const r=localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){}
+  return {client:'',assessor:'',date:new Date().toISOString().slice(0,10),
+    answers:{},notes:{},newQs:[],started:false,completed:false};
+}
+
+function saveS(){ localStorage.setItem(KEY,JSON.stringify(S)); }
+
+function saveProgress(){ saveS(); toast('Progreso guardado'); }
+
+function toast(msg,dur=2400){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('vis');
+  setTimeout(()=>el.classList.remove('vis'),dur);
+}
+
+// ================================================================
+// CALCULATIONS
+// ================================================================
+function blockScore(bid){
+  const b=BLOCKS.find(x=>x.id===bid);
+  if(!b||b.type!=='rate') return {score:0,max:25,ans:0,tot:5};
+  let score=0,ans=0;
+  b.qs.forEach(q=>{ const a=S.answers[q.id]; if(a!=null){score+=a;ans++;} });
+  return {score,max:25,ans,tot:b.qs.length};
+}
+
+function totalProgress(){
+  let tot=0,ans=0;
+  BLOCKS.forEach(b=>{
+    if(b.qs) b.qs.forEach(q=>{ tot++; if(S.answers[q.id]!=null&&S.answers[q.id]!=='') ans++; });
+  });
+  return tot===0?0:Math.round(ans/tot*100);
+}
+
+function blockDone(b){
+  if(!b.qs) return false;
+  return b.qs.every(q=> S.answers[q.id]!=null && S.answers[q.id]!=='');
+}
+
+// ================================================================
+// RENDER
+// ================================================================
+function render(){
+  renderSidebar();
+  renderMain();
+  updateProgress();
+}
+
+function updateProgress(){
+  const pct=totalProgress();
+  document.getElementById('progPct').textContent=pct+'%';
+  const circ=2*Math.PI*20;
+  document.getElementById('progCircle').style.strokeDashoffset=circ*(1-pct/100);
+  document.getElementById('topBar').style.width=pct+'%';
+}
+
+function renderSidebar(){
+  const list=document.getElementById('navList');
+  const items=BLOCKS.filter(b=>b.type!=='intro');
+  list.innerHTML=items.map(b=>{
+    const idx=BLOCKS.indexOf(b);
+    const isActive=idx===cur;
+    const isDone=blockDone(b);
+    const sc=b.type==='rate'?blockScore(b.id):null;
+    const numLabel=b.num!=null?b.num:(b.type==='done'?'✓':'★');
+    return `<li class="nav-item${isActive?' active':''}${isDone?' done':''}" onclick="goTo(${idx})">
+      <div class="nav-dot">${isDone?'✓':numLabel}</div>
+      <div>
+        <div class="nav-name">${b.title}</div>
+        <div class="nav-meta">${
+          sc?`${sc.score}/${sc.max} pts · ${sc.ans}/${sc.tot} resp.`:
+          b.type==='qual'?'Contextual — sin puntuación':
+          b.type==='done'?'Ver resultados':''
+        }</div>
+      </div>
+    </li>`;
+  }).join('');
+}
+
+function goTo(idx){
+  if(idx===0) return;
+  cur=idx; renderMain(); renderSidebar(); window.scrollTo(0,0);
+}
+
+function renderMain(){
+  const b=BLOCKS[cur];
+  const m=document.getElementById('mainArea');
+  if(b.type==='intro') m.innerHTML=renderIntro();
+  else if(b.type==='qual') m.innerHTML=renderQual(b);
+  else if(b.type==='rate') m.innerHTML=renderRate(b);
+  else if(b.type==='done') m.innerHTML=renderDone();
+  bindNavBtns();
+}
+
+function bindNavBtns(){
+  const n=document.getElementById('nxtBtn'); if(n) n.onclick=nextBlock;
+  const p=document.getElementById('prvBtn'); if(p) p.onclick=prevBlock;
+}
+
+function renderIntro(){
+  return `<div class="intro">
+    <div>
+      <div class="eyebrow">ASSET Assessment · Fase Cero · VML 2026</div>
+      <h1 class="intro-title">Brand<em>formance</em><br>Assessment</h1>
+    </div>
+    <p class="intro-desc">Diagnóstico de madurez brandformance: la capacidad de la organización para operar branding y performance marketing como un <strong>sistema integrado, sinérgico y medible</strong>. Revela silos estructurales, brechas en la arquitectura de medición y la capacidad real de la marca como motor de eficiencia del performance.</p>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="meta-lbl">Duración estimada</div><div class="meta-val">60–90 minutos</div></div>
+      <div class="meta-card"><div class="meta-lbl">Bloques</div><div class="meta-val">6 dimensiones + contexto</div></div>
+      <div class="meta-card"><div class="meta-lbl">Puntuación máxima</div><div class="meta-val">150 puntos</div></div>
+    </div>
+    <div>
+      <div class="form-row" style="margin-bottom:14px">
+        <div class="fg"><label class="fl">Cliente</label><input class="fi" id="inClient" value="${esc(S.client)}" placeholder="Nombre del cliente"></div>
+        <div class="fg"><label class="fl">Estratega VML</label><input class="fi" id="inAssessor" value="${esc(S.assessor)}" placeholder="Tu nombre"></div>
+      </div>
+      <div class="fg" style="max-width:220px;margin-bottom:24px">
+        <label class="fl">Fecha</label>
+        <input class="fi" type="date" id="inDate" value="${S.date}">
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="startAssessment()">Iniciar Assessment →</button>
+    </div>
+  </div>`;
+}
+
+function startAssessment(){
+  S.client=document.getElementById('inClient')?.value||'';
+  S.assessor=document.getElementById('inAssessor')?.value||'';
+  S.date=document.getElementById('inDate')?.value||'';
+  S.started=true; saveS(); cur=1; render();
+}
+
+function renderQual(b){
+  return `<div class="bk-hd">
+    <div class="bk-tag">${b.tag}</div>
+    <h2 class="bk-title">${b.title}</h2>
+    <p class="bk-sub">${b.sub}</p>
+    <div class="ctx-banner"><strong>Sin puntuación.</strong> Estas preguntas sirven para contextualizar el diagnóstico y orientar el brief estratégico de VML. Responde de forma libre y detallada.</div>
+  </div>
+  <div class="qlist">${b.qs.map(q=>renderQCard(q)).join('')}</div>
+  <button class="add-q-btn" onclick="addQ('${b.id}')"><span>＋</span> Agregar pregunta a este bloque <span style="margin-left:auto;opacity:.5;font-weight:400">Quedará en notas — pendiente de revisión</span></button>
+  ${navBtns()}`;
+}
+
+function renderRate(b){
+  const sc=blockScore(b.id);
+  const pct=Math.round(sc.score/25*100);
+  return `<div class="bk-hd">
+    <div class="bk-tag">${b.tag}</div>
+    <h2 class="bk-title">${b.title}</h2>
+    <p class="bk-sub">${b.sub}</p>
+    ${b.ref?`<div class="ref-box" onclick="this.classList.toggle('open')">
+      <div class="ref-hd"><span>Referencia Brandformance</span><span class="ref-arrow">▾</span></div>
+      <div class="ref-body">${b.ref}</div>
+    </div>`:''}
+  </div>
+  <div class="sub-bar">
+    <span class="sub-lbl">Subtotal · ${b.title}</span>
+    <div class="sub-track"><div class="sub-fill" id="sf-${b.id}" style="width:${pct}%"></div></div>
+    <span class="sub-score" id="ss-${b.id}">${sc.score} / 25</span>
+  </div>
+  <div class="qlist">${b.qs.map(q=>renderRCard(q)).join('')}</div>
+  <button class="add-q-btn" onclick="addQ('${b.id}')"><span>＋</span> Agregar pregunta a este bloque <span style="margin-left:auto;opacity:.5;font-weight:400">Quedará en notas — pendiente de revisión</span></button>
+  ${navBtns()}`;
+}
+
+function renderQCard(q){
+  const a=S.answers[q.id]||'';
+  const note=S.notes[q.id]||'';
+  return `<div class="qcard${a?' done':''}" id="c-${q.id}">
+    <div class="qmeta">
+      <span class="qnum">${q.id.replace('q','').replace('_','.')}</span>
+      <span class="qbadge badge-q">Respuesta cualitativa</span>
+    </div>
+    <p class="qtext">${q.t}</p>
+    <textarea class="qa" placeholder="Escribe aquí tu respuesta detallada…"
+      oninput="onQA('${q.id}',this.value)">${esc(a)}</textarea>
+    <div class="expert-bar">
+      <span class="xp-lbl">Experto</span>
+      <button class="xbtn" onclick="toggleNote('${q.id}')">
+        ${note?'✏ Ver nota':'＋ Agregar nota'}${note?` <span class="has-note-badge">nota</span>`:''}
+      </button>
+    </div>
+    <textarea class="xnote${note?' vis':''}" id="xn-${q.id}"
+      placeholder="Nota del experto: sugerencias, correcciones, contexto adicional (pendiente de integración)…"
+      onchange="saveNote('${q.id}',this.value)">${esc(note)}</textarea>
+  </div>`;
+}
+
+function renderRCard(q){
+  const a=S.answers[q.id];
+  const note=S.notes[q.id]||'';
+  const hasDone=a!=null;
+  return `<div class="qcard${hasDone?' done':''}" id="c-${q.id}">
+    <div class="qmeta">
+      <span class="qnum">${q.id.replace('q','').replace('_','.')}</span>
+      <span class="qbadge badge-r">Escala 1 – 5</span>
+    </div>
+    <p class="qtext">${q.t}</p>
+    <div class="rating-wrap">
+      <div class="rating-btns">
+        ${[1,2,3,4,5].map(v=>`<button class="rbtn${a===v?' sel':''}" onclick="setRating('${q.id}',${v})" title="${v}">${v}</button>`).join('')}
+      </div>
+      <div class="rating-lbls">
+        <span class="rl-low">${q.ll||'Muy bajo / Inexistente'}</span>
+        <span class="rl-high">${q.lh||'Muy alto / Consolidado'}</span>
+      </div>
+      ${q.hl||q.hh?`<div class="hints">
+        ${q.hl?`<p>◎ <strong>Señal baja:</strong> ${q.hl}</p>`:''}
+        ${q.hh?`<p>◉ <strong>Señal alta:</strong> ${q.hh}</p>`:''}
+      </div>`:''}
+    </div>
+    <div class="expert-bar">
+      <span class="xp-lbl">Experto</span>
+      <button class="xbtn" onclick="toggleNote('${q.id}')">
+        ${note?'✏ Ver nota':'＋ Agregar nota'}${note?` <span class="has-note-badge">nota</span>`:''}
+      </button>
+      <button class="xbtn" onclick="flagRevision('${q.id}')">Revisar pregunta</button>
+    </div>
+    <textarea class="xnote${note?' vis':''}" id="xn-${q.id}"
+      placeholder="Nota del experto: revisiones, correcciones, contexto adicional (pendiente de integración)…"
+      onchange="saveNote('${q.id}',this.value)">${esc(note)}</textarea>
+  </div>`;
+}
+
+function renderDone(){
+  const total=['b1','b2','b3','b4','b5','b6'].reduce((s,id)=>s+blockScore(id).score,0);
+  const pct=Math.round(total/150*100);
+  const cls=classify(pct);
+  return `<div class="done-screen">
+    <div class="done-icon">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M7 18L14 25L29 11" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="eyebrow" style="margin-bottom:12px">Assessment completado · ${S.client||'Cliente'}</div>
+    <div class="done-score">${total} <span style="font-size:28px;color:var(--g3)">/ 150 pts</span></div>
+    <div class="done-sub">${pct}% de madurez — <span style="color:var(--accent)">${cls}</span></div>
+    <div class="done-actions">
+      <button class="btn btn-ghost" onclick="exportJSON()">Exportar JSON</button>
+      <button class="btn btn-primary btn-lg" onclick="openResults()">Ver Resultados →</button>
+    </div>
+    ${S.newQs&&S.newQs.length?`<div style="margin-top:36px;padding:16px 20px;background:var(--card);border:1px solid var(--amber-border);border-radius:var(--radiusL)">
+      <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px">Preguntas de expertos pendientes de revisión (${S.newQs.length})</div>
+      ${S.newQs.map((q,i)=>`<div style="font-size:12px;color:var(--g3);padding:6px 0;border-bottom:1px solid var(--border)">[${q.blockId}] ${q.t}</div>`).join('')}
+    </div>`:''}
+  </div>`;
+}
+
+function navBtns(){
+  const isFirst=cur===1;
+  const isLast=cur===BLOCKS.length-2;
+  return `<div class="nav-btns">
+    ${!isFirst?`<button class="btn btn-ghost" id="prvBtn">← Anterior</button>`:'<div></div>'}
+    <button class="btn btn-primary" id="nxtBtn">${isLast?'Finalizar Assessment ✓':'Siguiente bloque →'}</button>
+  </div>`;
+}
+
+// ================================================================
+// INTERACTIONS
+// ================================================================
+function setRating(qid,v){
+  S.answers[qid]=v; saveS();
+  const card=document.getElementById('c-'+qid);
+  if(card){
+    card.classList.add('done');
+    card.querySelectorAll('.rbtn').forEach((b,i)=>b.classList.toggle('sel',i+1===v));
+  }
+  // update subtotal
+  const bid='b'+qid.replace('q','').split('_')[0];
+  const sc=blockScore(bid);
+  const sf=document.getElementById('sf-'+bid);
+  const ss=document.getElementById('ss-'+bid);
+  if(sf) sf.style.width=Math.round(sc.score/25*100)+'%';
+  if(ss) ss.textContent=sc.score+' / 25';
+  updateProgress(); renderSidebar();
+}
+
+function onQA(qid,v){
+  S.answers[qid]=v; saveS();
+  const card=document.getElementById('c-'+qid);
+  if(card) card.classList.toggle('done',v.length>0);
+  updateProgress(); renderSidebar();
+}
+
+function saveNote(qid,v){
+  S.notes[qid]=v; saveS(); toast('Nota guardada');
+}
+
+function toggleNote(qid){
+  const el=document.getElementById('xn-'+qid);
+  if(el) el.classList.toggle('vis');
+}
+
+function flagRevision(qid){
+  toast('Pregunta marcada para revisión — registrada en notas del experto');
+  if(!S.notes[qid]) S.notes[qid]='[REVISIÓN PENDIENTE] ';
+  saveS();
+  const el=document.getElementById('xn-'+qid);
+  if(el){ el.classList.add('vis'); el.focus(); }
+}
+
+function addQ(bid){
+  const t=prompt(`Nueva pregunta para el bloque ${bid}.\nEsta pregunta quedará en notas y no se publicará hasta revisión:`);
+  if(!t||!t.trim()) return;
+  S.newQs=S.newQs||[];
+  S.newQs.push({id:'xq_'+Date.now(),blockId:bid,t:t.trim(),type:'rate',
+    addedBy:S.assessor||'Experto',ts:new Date().toISOString(),status:'pending'});
+  saveS();
+  toast(`Pregunta agregada a notas (${S.newQs.length} pendiente${S.newQs.length>1?'s':''} de revisión)`);
+}
+
+function nextBlock(){
+  if(cur<BLOCKS.length-1){
+    cur++;
+    if(cur===BLOCKS.length-1){ S.completed=true; saveS(); }
+    render(); window.scrollTo(0,0);
+  }
+}
+
+function prevBlock(){
+  if(cur>1){ cur--; render(); window.scrollTo(0,0); }
+}
+
+function toggleExpert(){
+  xp=!xp;
+  document.body.classList.toggle('xp',xp);
+  const el=document.getElementById('xpToggle');
+  el.classList.toggle('on',xp);
+  document.getElementById('xpLabel').textContent=xp?'Experto: ON':'Modo Experto';
+}
+
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`ASSET_Brandformance_${S.client||'assessment'}_${S.date}.json`; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openResults(){
+  window.open('brandformance-results.html','_blank');
+}
+
+// ================================================================
+// UTILS
+// ================================================================
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function classify(pct){
+  if(pct>=85) return 'Madurez avanzada';
+  if(pct>=65) return 'Madurez intermedia';
+  if(pct>=45) return 'En transición';
+  if(pct>=25) return 'Patología activa';
+  return 'Silos estructurales';
+}
+
+// ================================================================
+// INIT
+// ================================================================
+S=loadS();
+if(S.completed){ cur=BLOCKS.length-1; }
+else if(S.started){
+  cur=1;
+  for(let i=1;i<BLOCKS.length-1;i++){
+    if(!blockDone(BLOCKS[i])){ cur=i; break; }
+  }
+} else { cur=0; }
+
+render();
+</script>
+</body>
+</html>
